@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>CashCode - Log in or sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Login page layout: hero text on the left, auth card on the right */
+.login-shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 700px at 20% -10%,#17233a,#090d18 60%)}
+.login-grid{display:grid;grid-template-columns:minmax(280px,460px) 440px;gap:48px;align-items:center;max-width:980px;width:100%}
+@media(max-width:860px){.login-grid{grid-template-columns:1fr;gap:26px}.login-hero{order:2;text-align:center}}
+.login-hero .auth-brand{font-size:20px}
+.login-hero h1{font:800 34px 'Manrope',sans-serif;letter-spacing:-1px;margin:0 0 10px;line-height:1.15}
+.login-hero p{color:#9fb0c8;font-size:14px;line-height:1.7;margin:0 0 22px;max-width:420px}
+.hero-points{display:grid;gap:10px;margin-top:20px}
+.hero-point{display:flex;gap:10px;align-items:baseline;font-size:13px;color:#c6d1e2}
+.hero-point i{font-style:normal;color:#ff914d;font-weight:700}
+@media(max-width:860px){.hero-points{justify-content:center}}
+</style>
+</head>
+<body>
+
+<div class="login-shell">
+  <div class="login-grid">
+
+    <!-- Landing / marketing side -->
+    <div class="login-hero">
+      <div class="auth-brand" style="display:inline-flex;align-items:center;gap:12px;margin-bottom:14px">
+        <span class="brand-mark">C</span>
+        <h1 style="margin:0">Cash <span class="brand-accent">Code</span></h1>
+      </div>
+      <p>Log in or create an account to continue.</p>
+      <div class="hero-points">
+        <div class="hero-point"><i>&#9679;</i> Monthly dashboard with income, spending and balance</div>
+        <div class="hero-point"><i>&#9679;</i> Automatic 50/30/20 needs-wants-savings check</div>
+        <div class="hero-point"><i>&#9679;</i> Unusual-expense alerts and monthly reports</div>
+        <div class="hero-point"><i>&#9679;</i> AI saving advice from your own numbers</div>
+      </div>
+    </div>
+
+    <!-- Auth card: log in / sign up + OTP -->
+    <div class="auth-card">
+      <p class="auth-msg" id="auth-msg"></p>
+
+      <div id="auth-step-credentials">
+        <div class="auth-tabs">
+          <button id="tab-login" class="active" type="button">Log in</button>
+          <button id="tab-signup" type="button">Sign up</button>
+        </div>
+        <form id="auth-form">
+          <label>Email address
+            <input id="auth-email" type="email" placeholder="xyz@gmail.com" autocomplete="email" required>
+          </label>
+          <label>Password
+            <input id="auth-password" type="password" placeholder="Your password" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button auth-submit" type="submit" id="auth-submit">Log in <span>&rarr;</span></button>
+        </form>
+      </div>
+
+      <div id="auth-step-otp" style="display:none">
+        <p class="auth-sub" id="otp-note">6-Digit OTP sent to your email.</p>
+        <form id="otp-form">
+          <label>Verification code
+            <input id="otp-code" inputmode="numeric" maxlength="6" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" class="auth-otp" required>
+          </label>
+          <button class="primary-button auth-submit" type="submit">Verify <span>&rarr;</span></button>
+        </form>
+        <div class="auth-links">
+          <button class="text-link" id="resend" type="button">Resend code</button>
+          <span style="color:#3a465a">&middot;</span>
+          <button class="text-link" id="back" type="button">Back</button>
+        </div>
+      </div>
+
+      <div class="auth-links" style="margin-top:14px">
+        <button class="text-link" id="demo-bypass" type="button">Try Without Login</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="auth.js"></script>
+</body>
+</html>
